@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Hello World — Showstopper</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CDN with config -->
+    <script>
+        tailwind = {};
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'Arial'] },
+                    keyframes: {
+                        floaty: {
+                            '0%': { transform: 'translateY(0) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-18px) rotate(3deg)' },
+                            '100%': { transform: 'translateY(0) rotate(0deg)' }
+                        },
+                        slowSpin: {
+                            '0%': { transform: 'rotate(0deg)' },
+                            '100%': { transform: 'rotate(360deg)' }
+                        },
+                        pulseGlow: {
+                            '0%': { filter: 'drop-shadow(0 0 6px rgba(255,255,255,0.06))' },
+                            '50%': { filter: 'drop-shadow(0 0 26px rgba(99,102,241,0.18))' },
+                            '100%': { filter: 'drop-shadow(0 0 6px rgba(255,255,255,0.06))' }
+                        }
+                    },
+                    animation: {
+                        floaty: 'floaty 6s ease-in-out infinite',
+                        slowSpin: 'slowSpin 24s linear infinite',
+                        pulseGlow: 'pulseGlow 3.5s ease-in-out infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Extra styles for blobs and neon text shadow */
+        body { background: radial-gradient(1200px 600px at 10% 20%, rgba(99,102,241,0.14), transparent 10%),
+                                                radial-gradient(900px 500px at 90% 80%, rgba(236,72,153,0.10), transparent 10%); }
+        .blob {
+            filter: blur(36px);
+            opacity: .85;
+            transform-origin: center;
+            mix-blend-mode: screen;
+        }
+        .glass {
+            backdrop-filter: blur(8px) saturate(120%);
+            background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .neon {
+            text-shadow:
+                0 2px 10px rgba(99,102,241,0.20),
+                0 8px 40px rgba(99,102,241,0.12),
+                0 0 60px rgba(168,85,247,0.08);
+        }
+
+        /* Decorative confetti (small SVG) */
+        .confetti svg { width: 100%; height: 100%; opacity: 0.12; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center text-white antialiased">
+
+    <!-- Background animated blobs -->
+    <div class="pointer-events-none absolute inset-0 -z-10">
+        <div class="absolute -left-32 -top-20 w-96 h-96 rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 blob animate-slowSpin"></div>
+        <div class="absolute right-24 top-36 w-72 h-72 rounded-full bg-gradient-to-br from-pink-400 to-yellow-400 blob animate-floaty" style="animation-duration:8s"></div>
+        <div class="absolute left-1/2 -bottom-20 w-[560px] h-[360px] rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400 blob" style="opacity:.6; animation: floaty 10s ease-in-out infinite;"></div>
+    </div>
+
+    <!-- Main card -->
+    <main class="relative z-10 w-full max-w-4xl px-6">
+        <section class="glass rounded-3xl p-10 md:p-14 shadow-2xl">
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <!-- Left: text -->
+                <div class="flex-1">
+                    <h1 class="text-5xl md:text-7xl font-extrabold leading-tight neon">
+                        <span class="bg-gradient-to-r from-pink-400 via-purple-500 to-indigo-500 bg-clip-text text-transparent">Hello</span>
+                        <span class="ml-3 bg-gradient-to-r from-cyan-300 via-indigo-400 to-fuchsia-400 bg-clip-text text-transparent">World</span>
+                        <span class="ml-4 text-2xl md:text-3xl inline-block align-top text-white/60 font-semibold">👋</span>
+                    </h1>
+
+                    <p class="mt-6 text-lg md:text-xl text-white/75 max-w-xl">
+                        A tiny demo built with Tailwind CDN — animated, responsive and delightful. Watch the background breathe, the elements float, and the text glow.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap gap-4">
+                        <a href="#explore" class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-indigo-500 to-pink-500 shadow-lg transform hover:scale-[1.02] active:scale-[0.99] transition">
+                            <span class="font-semibold">Explore</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+
+                        <a href="#code" class="inline-flex items-center gap-3 px-5 py-3 rounded-full border border-white/8 text-white/90 hover:bg-white/5 transition">
+                            View code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: showcase / mock device -->
+                <div class="w-full md:w-80">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                        <div class="bg-gradient-to-b from-white/6 to-white/2 p-5">
+                            <div class="rounded-xl bg-gradient-to-r from-indigo-800/50 to-purple-800/40 p-4 glass">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-pink-400 to-indigo-500 animate-pulseGlow"></div>
+                                        <div>
+                                            <div class="h-3 w-28 rounded bg-white/20"></div>
+                                            <div class="mt-2 h-2.5 w-20 rounded bg-white/10"></div>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs text-white/60">v1.0</div>
+                                </div>
+
+                                <div class="mt-4 bg-white/6 rounded-lg p-4">
+                                    <div class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 to-indigo-300 neon">Hello, World!</div>
+                                    <div class="mt-2 text-sm text-white/60">Rendered with Tailwind CSS CDN</div>
+                                </div>
+
+                                <div class="mt-4 flex gap-2">
+                                    <span class="h-2 w-12 rounded bg-indigo-500/60"></span>
+                                    <span class="h-2 w-8 rounded bg-pink-400/60"></span>
+                                    <span class="h-2 w-6 rounded bg-yellow-400/50"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- subtle shine -->
+                        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(120deg, rgba(255,255,255,0.02), transparent 40%); mix-blend-mode:overlay;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer small -->
+            <div class="mt-8 flex items-center justify-between text-sm text-white/50">
+                <div>Made with ❤️ — Tailwind CDN</div>
+                <div class="flex items-center gap-3">
+                    <a class="hover:underline" href="https://tailwindcss.com" target="_blank" rel="noopener">tailwindcss.com</a>
+                    <span>•</span>
+                    <a class="hover:underline" href="#explore">examples</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Decorative confetti overlay -->
+    <div class="confetti pointer-events-none absolute inset-0 -z-5 mix-blend-screen">
+        <svg viewBox="0 0 800 400" preserveAspectRatio="none" class="opacity-10">
+            <g fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2">
+                <path d="M10 50 C150 10 240 140 390 60 S640 10 790 50" />
+                <path d="M20 300 C170 260 260 380 410 300 S660 260 790 300" />
+            </g>
+        </svg>
+    </div>
+
+</body>
+</html>
